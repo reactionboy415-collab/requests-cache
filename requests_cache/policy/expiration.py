@@ -8,7 +8,6 @@ from math import ceil
 from typing import Optional, Union
 from typing import Pattern as RegexPattern
 
-from .._utils import try_int
 from . import ExpirationPattern, ExpirationPatterns, ExpirationTime
 
 # Special client-side expiration values that may be set by either headers or keyword args
@@ -73,7 +72,7 @@ def get_expiration_datetime(
     if expire_after is None or expire_after in [NEVER_EXPIRE, DO_NOT_CACHE]:
         return None
     # Expire immediately
-    elif try_int(expire_after) == EXPIRE_IMMEDIATELY:
+    elif expire_after == EXPIRE_IMMEDIATELY:
         return start_time or utcnow()
     # Already a datetime or httpdate str (allowed for headers only)
     if isinstance(expire_after, str):
